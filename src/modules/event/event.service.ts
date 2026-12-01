@@ -131,12 +131,13 @@ const getSingleEvent = async (id: number) => {
 
 // 6. Update Event with PATCH
 
+
 const updateEvent = async (
   id: number,
   organizerId: number,
   eventData: Partial<EventInput>,
 ) => {
-  // 1. Check event exists
+  // Check event exists
   const eventResult = await pool.query(
     `SELECT * FROM events WHERE id = $1`,
     [id],
@@ -148,12 +149,12 @@ const updateEvent = async (
 
   const event = eventResult.rows[0];
 
-  // 2. Check event owner
+  // Check event owner
   if (event.organizer_id !== organizerId) {
-    throw new AppError(403, "You can only update your own events");
+    throw new AppError(403, "You can only update your own event");
   }
 
-  // 3. Check at least one field is provided
+  // Check empty body
   if (Object.keys(eventData).length === 0) {
     throw new AppError(400, "At least one field is required");
   }
@@ -168,7 +169,7 @@ const updateEvent = async (
     price,
   } = eventData;
 
-  // 4. Validate provided fields
+  // Validate fields
   if (
     (title !== undefined && !title) ||
     (description !== undefined && !description) ||
@@ -187,7 +188,7 @@ const updateEvent = async (
     throw new AppError(400, "Price cannot be negative");
   }
 
-  // 5. Get confirmed booked tickets
+  // Calculate available seats
   let availableSeats = event.available_seats;
 
   if (total_seats !== undefined) {
@@ -207,7 +208,7 @@ const updateEvent = async (
     availableSeats = total_seats - totalBooked;
   }
 
-  // 6. Update event
+  // Update event
   const result = await pool.query(
     `UPDATE events
      SET title = $1,
@@ -235,7 +236,6 @@ const updateEvent = async (
 
   return result.rows[0];
 };
-
 
 
 

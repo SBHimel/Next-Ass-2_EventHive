@@ -6,15 +6,21 @@ import roleMiddleware from "../../middlewares/role.middleware.js";
 const router = Router();
 
 router.post(
-  "/",
-  authMiddleware,
+  "/", authMiddleware,
   roleMiddleware("organizer"),
   eventController.createEvent,
 );
 
+// Get all events
 router.get("/", eventController.getAllEvents);
+
+// Get single event by ID
 router.get("/:id", eventController.getSingleEvent);
 
+// Update event by ID
+router.patch("/:id", authMiddleware,
+ roleMiddleware("organizer"), eventController.updateEvent,
+);
 
 
 export default router;
