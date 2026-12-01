@@ -1,7 +1,7 @@
-
 import { pool } from "../../config/db.js";
 import AppError from "../../utils/AppError.js";
 import type { BookingInput } from "./booking.interface.js";
+
 
 const createBooking = async (
   attendeeId: number,
@@ -90,4 +90,9 @@ const createBooking = async (
   }
 };
 
-export default { createBooking };
+
+
+
+export const bookingService = {
+  createBooking,
+};
