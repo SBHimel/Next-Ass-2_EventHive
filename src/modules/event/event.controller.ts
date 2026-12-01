@@ -2,6 +2,7 @@ import e from "cors";
 import type { NextFunction, Request, Response } from "express";
 import { eventService } from "./event.service.js";
 import { get } from "http";
+import AppError from "../../utils/AppError.js";
 
 const createEvent = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -49,9 +50,38 @@ const getAllEvents = async (
 };
 
 
+// for singleEvent
+
+const getSingleEvent = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const id = Number(req.params.id);
+
+    // console.log("Event ID:", id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new AppError(400, "Invalid event ID");
+    }
+
+    const result = await eventService.getSingleEvent(id);
+
+    res.status(200).json({
+      success: true,
+      message: "Event retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 
 
 export const eventController = {
   createEvent,
   getAllEvents,
+  getSingleEvent,
 };
