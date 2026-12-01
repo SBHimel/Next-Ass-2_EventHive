@@ -22,5 +22,10 @@ router.patch("/:id", authMiddleware,
  roleMiddleware("organizer"), eventController.updateEvent,
 );
 
+// Delete event by ID
+router.delete("/:id", authMiddleware,
+ roleMiddleware("organizer"), eventController.deleteEvent,
+);
+
 
 export default router;
