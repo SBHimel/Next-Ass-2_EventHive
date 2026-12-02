@@ -23,7 +23,7 @@
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -34,3 +34,4 @@
     "pg": "^8.23.1"
   }
 }
+
