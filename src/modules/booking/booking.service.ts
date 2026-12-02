@@ -190,3 +190,5 @@ export const bookingService = {
   getMyBookings,
   cancelBooking,
 };
+
+

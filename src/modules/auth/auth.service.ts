@@ -50,6 +50,8 @@ const signupUser = async (userData: SignupInput) => {
   return result.rows[0];
 };
 
+
+
 const loginUser = async (userData: LoginInput) => {
   const { email, password } = userData;
 

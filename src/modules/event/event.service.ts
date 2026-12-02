@@ -279,7 +279,6 @@ const deleteEvent = async (id: number, organizerId: number) => {
 
 
 
-
 export const eventService = {
   createEvent,
   getAllEvents,
