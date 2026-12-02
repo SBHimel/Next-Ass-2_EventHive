@@ -28,13 +28,13 @@ Follow these steps to run the project locally.
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/SBHimel/Next-Ass-2_EventHive.git
 ```
 
 ### 2. Go to the project folder
 
 ```bash
-cd EventHive
+cd Next-Ass-2_EventHive
 ```
 
 ### 3. Install dependencies
@@ -43,18 +43,20 @@ cd EventHive
 npm install
 ```
 
-### 4. Configure environment variables
+### Step 4: Environment Variables
 
-Create a `.env` file in the root directory and add the following variables:
+Copy the example environment file to create your own `.env` file:
 
-```env
-PORT=5000
-DATABASE_URL=your_postgresql_connection_string
-JWT_SECRET=your_long_random_secret
-JWT_EXPIRES_IN=1d
+```bash
+cp .env.example .env
 ```
 
-Replace the placeholder values with your own PostgreSQL connection string and JWT secret.
+Then update the `.env` file with your own environment variables:
+
+- `PORT`
+- `DATABASE_URL`
+- `JWT_SECRET`
+- `JWT_EXPIRES_IN`
 
 ### 5. Run the development server
 
