@@ -18,8 +18,8 @@ The project checks available seats before confirming a booking. It also calculat
 
 ## Live Deployment
 
-- **Live API:** YOUR_LIVE_BACKEND_URL
-- **GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
+- **Live API:** https://eventhive-eight-rho.vercel.app
+- **GitHub Repository:** https://github.com/SBHimel/Next-Ass-2_EventHive
 
 ## Installation and Setup
 
@@ -534,3 +534,4 @@ The API uses these HTTP status codes:
 GitHub: https://github.com/SBHimel
 
 Linkdin: https://www.linkedin.com/in/sbhimel/
+
