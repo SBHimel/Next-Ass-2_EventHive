@@ -527,7 +527,9 @@ The API uses these HTTP status codes:
 
 ## Interview Video
 
-- **Interview Video Link:** YOUR_PUBLIC_INTERVIEW_VIDEO_LINK
+- **Interview Video Link:** ## Technical Interview Video
+
+**Interview Video:** [Watch EventHive Technical Interview](https://drive.google.com/file/d/1b5leTEnbkZSjcfVmxhyL44P2d1IMeeRM/view?usp=sharing)
 
 ## Author
 
